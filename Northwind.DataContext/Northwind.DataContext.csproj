@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+<!--        <WarningsAsNotErrors>NU1605;NU1608;NU1701</WarningsAsNotErrors>-->
+    </PropertyGroup>
+    
+    <ItemGroup Label="To simplify use of WriteLone.">
+        <Using Include="System.Console" Static="true" />
+    </ItemGroup>
+
+    <ItemGroup Label="Versions are set at solution-level">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Northwind.EntityModels\Northwind.EntityModels.csproj" />
+    </ItemGroup>
+    
+</Project>
