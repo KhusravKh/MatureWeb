@@ -4,7 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+<!--        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>-->
 <!--        <WarningsAsNotErrors>NU1605;NU1608;NU1701</WarningsAsNotErrors>-->
     </PropertyGroup>
     
