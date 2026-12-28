@@ -11,6 +11,18 @@
 </div>
 
 
+<p class="lead">
+  We have had @Model.VisitorsCount visitors this month.
+</p>
+
+<h3>Query products by price</h3>
+<form asp-action="ProductsThatCostMoreThan" method="GET">
+  <input name="price" placeholder="Enter a product price" />
+  <input type="submit" />
+</form>
+
+<p></p>
+
 <div id="categories" class="carousel slide" data-bs-ride="carousel"
      data-bs-interval="3000" data-keyboard="true">
   <ul class="carousel-indicators">

@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Northwind.EntityModels;
 using Northwind.Mvc.Models;
 
@@ -23,7 +25,63 @@ public class HomeController(
     {
         return View();
     }
+    
+    public IActionResult ProductDetail(int? id)
+    {
+        if (!id.HasValue)
+        {
+            return BadRequest("You must pass a product ID in the route, for example, /Home/ProductDetail/21");
+        }
+        Product? model = northwindContext.Products
+            .Include(p => p.Category)
+            .SingleOrDefault(p => p.ProductId == id);
+        if (model is null)
+        {
+            return NotFound($"ProductId {id} not found.");
+        }
+        return View(model);
+    }
 
+    // This action method will handle GET and other requests except POST.
+    public IActionResult ModelBinding()
+    {
+        return View(); // The page with a form to submit.
+    }
+    
+    [HttpPost] // This action method will handle POST requests.
+    public IActionResult ModelBinding(Thing thing)
+    {
+        HomeModelBindingViewModel model = new(
+            Thing: thing, HasErrors: !ModelState.IsValid,
+            ValidationErrors: ModelState.Values
+                .SelectMany(state => state.Errors)
+                .Select(error => error.ErrorMessage)
+        );
+        return View(model); // Show the model bound thing.
+    }
+    
+    public IActionResult ProductsThatCostMoreThan(decimal? price)
+    {
+        if (!price.HasValue)
+        {
+            return BadRequest("You must pass a product price in the query string, for example, /Home/ProductsThatCostMoreThan?price=50");
+        }
+        IEnumerable<Product> model = northwindContext.Products
+            .Include(p => p.Category)
+            .Include(p => p.Supplier)
+            .Where(p => p.UnitPrice > price);
+        
+        if (!model.Any())
+        {
+            return NotFound(
+                $"No products cost more than {price:C}.");
+        }
+        // Format currency using web server's culture.
+        ViewData["MaxPrice"] = price.Value.ToString("C", CultureInfo.InvariantCulture);
+        // We can override the search path convention.
+        return View("Views/Home/CostlyProducts.cshtml", model);
+    }
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
