@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Northwind.EntityModels;
-using Northwind.Mvc.Data;
+using Microsoft.AspNetCore.Hosting.StaticWebAssets;
 using Northwind.Mvc.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Enable switching environments (Development, Production) during development.
+    StaticWebAssetsLoader.UseStaticWebAssets(
+        builder.Environment, builder.Configuration);
 
 // Add services to the container.
 

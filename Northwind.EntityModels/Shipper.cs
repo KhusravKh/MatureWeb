@@ -6,9 +6,11 @@ namespace Northwind.EntityModels;
 public class Shipper
 {
     [Key]
+    [Display(Name = "Shipper ID")] // Used by the Label Tag Helper.
     public int ShipperId { get; set; }
 
     [StringLength(40)]
+    [Display(Name = "Company Name")] // Used by the Label Tag Helper.
     public string CompanyName { get; set; } = null!;
 
     [StringLength(24)]
