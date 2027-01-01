@@ -11,11 +11,23 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddIdentityDatabase();
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(
+    options => options.ResourcesPath = "Resources");
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization();
 
 builder.AddNorthwindDatabase();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+});
+
 var app = builder.Build();
+
+app.UseNorthwindLocalization();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -32,6 +44,7 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
