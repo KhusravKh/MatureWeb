@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Northwind.EntityModels;
@@ -40,6 +41,7 @@ public class HomeController(
     }
 
     // This action method will handle GET and other requests except POST.
+    [Authorize(Roles = "Administrators")] // Only authenticated users can access this action method.
     public IActionResult ModelBinding()
     {
         return View(); // The page with a form to submit.
